@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c0e1e">
+<title>For Arpana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1c0e1e; --wine:#4b1631; --rose:#e9a1b5; --blush:#f8dce2; --gold:#dcb67f;
+  --script:'Playfair Display',Georgia,'Times New Roman',serif; --sans:'DM Sans',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans); color:var(--blush); min-height:100vh; min-height:100dvh; overflow-x:hidden;
+  background:
+    radial-gradient(60vmax 60vmax at 80% 10%, rgba(233,161,181,.22), transparent 60%),
+    radial-gradient(50vmax 50vmax at 10% 90%, rgba(220,182,127,.16), transparent 60%),
+    linear-gradient(160deg,var(--wine),var(--night) 70%);
+}
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.petal{
+  position:absolute;top:-8vh;width:12px;height:16px;border-radius:80% 0 80% 0;
+  background:linear-gradient(135deg,var(--rose),#b4526f);opacity:.55;
+  animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translate3d(var(--dx),112vh,0) rotate(540deg)}}
+
+main{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;
+  padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.screen{
+  display:none;width:min(560px,100%);text-align:center;
+}
+.screen.active{display:block;animation:in .9s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+h1{font-family:var(--script);font-weight:500;font-size:clamp(2.4rem,10vw,4.2rem);line-height:1.15;letter-spacing:-.01em;color:#fff}
+h2{font-family:var(--script);font-weight:500;font-size:clamp(1.8rem,7vw,2.9rem);line-height:1.25;letter-spacing:-.01em;color:#fff}
+h2 em{font-style:italic;color:var(--rose)}
+p.sub{margin-top:18px;font-weight:500;font-size:1.05rem;line-height:1.7;color:rgba(248,220,226,.8)}
+
+.btn{
+  font:600 1rem var(--sans);letter-spacing:.03em;border:0;cursor:pointer;touch-action:manipulation;
+  min-height:52px;padding:14px 36px;border-radius:999px;transition:transform .25s ease,box-shadow .25s ease;
+}
+.btn:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.yes{background:linear-gradient(135deg,var(--rose),#c9607f);color:#2a0b1b;box-shadow:0 10px 34px rgba(233,161,181,.35)}
+.btn.yes:hover{box-shadow:0 12px 44px rgba(233,161,181,.55)}
+.btn.ghost{background:transparent;color:var(--blush);border:1px solid rgba(248,220,226,.45)}
+.btn.no{background:rgba(255,255,255,.08);color:var(--blush);border:1px solid rgba(248,220,226,.3)}
+
+.row{margin-top:40px;display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:center;min-height:56px}
+#yes{transform-origin:center}
+#no{transition:left .35s cubic-bezier(.2,.9,.3,1.2),top .35s cubic-bezier(.2,.9,.3,1.2)}
+#no.free{position:fixed;z-index:10}
+.hint{margin-top:26px;min-height:1.8em;font-family:var(--script);font-style:italic;font-weight:500;font-size:1.15rem;color:var(--gold)}
+
+form{margin-top:30px;display:grid;gap:16px;text-align:left}
+label{display:block;font-size:.95rem;font-weight:500;color:rgba(248,220,226,.85)}
+input{
+  width:100%;min-height:52px;margin-top:6px;padding:12px 16px;-webkit-appearance:none;appearance:none;border-radius:14px;
+  border:1px solid rgba(248,220,226,.3);background:rgba(255,255,255,.07);
+  color:#fff;font:500 16px var(--sans);color-scheme:dark;
+}
+input::placeholder{color:rgba(248,220,226,.45)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{
+  font:500 .92rem var(--sans);color:var(--blush);background:transparent;cursor:pointer;touch-action:manipulation;
+  border:1px solid rgba(248,220,226,.3);padding:10px 16px;border-radius:999px;
+}
+.chip:hover{border-color:var(--rose);color:#fff}
+form .btn{justify-self:center;margin-top:10px}
+
+.ticket{
+  margin:34px auto 0;max-width:380px;padding:24px 26px;border-radius:22px;text-align:left;
+  border:1px solid rgba(220,182,127,.5);background:rgba(255,255,255,.06);
+}
+.ticket dt{font-size:.85rem;font-weight:600;color:var(--gold);margin-top:14px}
+.ticket dt:first-child{margin-top:0}
+.ticket dd{font-family:var(--sans);font-weight:600;font-size:1.2rem;line-height:1.4;color:#fff;overflow-wrap:anywhere}
+.heart{display:inline-block;color:var(--rose);animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){
+  .petal,.heart{animation:none}.screen.active{animation:none}#no{transition:none}
+}
+@media (max-width:480px){
+  .two{grid-template-columns:1fr}
+  .row{margin-top:32px}
+  .ticket{padding:20px}
+  form .btn{width:100%}
+}
+@media (max-height:520px) and (orientation:landscape){.row{margin-top:20px}.sub{margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<main>
+  <!-- 1. Welcome -->
+  <section class="screen active" id="s1">
+    <h1>Welcome, Arpana</h1>
+    <p class="sub">I made something small, just for you.</p>
+    <div class="row"><button class="btn yes" id="start">Open it <span class="heart">♥</span></button></div>
+  </section>
+
+  <!-- 2. The question -->
+  <section class="screen" id="s2">
+    <h2>Arpana, will you go on a <em>date</em> with me?</h2>
+    <p class="sub">Only one answer works here. Choose wisely.</p>
+    <div class="row" id="row">
+      <button class="btn yes" id="yes">Yes</button>
+      <button class="btn no" id="no">No</button>
+    </div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </section>
+
+  <!-- 3. Details -->
+  <section class="screen" id="s3">
+    <h2>Yay! Now let’s plan it, <em>Arpana</em></h2>
+    <p class="sub">Pick what feels right. I’ll be there.</p>
+    <form id="form">
+      <div class="two">
+        <label>Date<input type="date" id="date" required></label>
+        <label>Time<input type="time" id="time" required></label>
+      </div>
+      <div>
+        <label for="place">Place</label>
+        <input type="text" id="place" placeholder="Where would you like to go?" required>
+        <div class="chips">
+          <button type="button" class="chip">Candle-lit dinner</button>
+          <button type="button" class="chip">Café</button>
+          <button type="button" class="chip">Riverside walk</button>
+          <button type="button" class="chip">Movie night</button>
+        </div>
+      </div>
+      <button class="btn yes" type="submit">Confirm our date</button>
+    </form>
+  </section>
+
+  <!-- 4. Confirmed -->
+  <section class="screen" id="s4">
+    <h2>It’s a date, <em>Arpana</em> <span class="heart">♥</span></h2>
+    <dl class="ticket">
+      <dt>Date</dt><dd id="o-date"></dd>
+      <dt>Time</dt><dd id="o-time"></dd>
+      <dt>Place</dt><dd id="o-place"></dd>
+    </dl>
+    <p class="sub">I can’t wait to see you.</p>
+    <div class="row"><button class="btn ghost" id="copy">Copy the plan</button></div>
+    <p class="hint" id="copied" aria-live="polite"></p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+
+  // falling petals
+  var box = $('petals');
+  for(var i=0;i<16;i++){
+    var p=document.createElement('span');p.className='petal';
+    p.style.left=Math.random()*100+'vw';
+    p.style.setProperty('--dx',(Math.random()*120-60)+'px');
+    p.style.animationDuration=(9+Math.random()*10)+'s';
+    p.style.animationDelay=(-Math.random()*16)+'s';
+    p.style.transform='scale('+(.6+Math.random()*.9)+')';
+    box.appendChild(p);
+  }
+
+  function show(id){
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+    $(id).classList.add('active');
+  }
+
+  $('start').addEventListener('click',function(){show('s2')});
+
+  // the No button runs away
+  var no=$('no'), yes=$('yes'), hint=$('hint'), dodges=0;
+  var lines=[
+    'Oops, that button is shy.',
+    'Almost! Try again?',
+    'The No button seems to have other plans.',
+    'It really doesn’t want to be clicked.',
+    'Yes is right there, Arpana.',
+    'Okay, it’s not going to happen.'
+  ];
+  function dodge(e){
+    if(e){e.preventDefault();e.stopPropagation();}
+    var w=no.offsetWidth,h=no.offsetHeight,vw=window.innerWidth,vh=window.innerHeight,m=12;
+    var yr=yes.getBoundingClientRect(),
+        yx=yr.left+yr.width/2, yy=yr.top+yr.height/2,
+        cur=no.getBoundingClientRect(), x,y,tries=0;
+    do{
+      x=m+Math.random()*(vw-w-2*m);
+      y=m+Math.random()*(vh-h-2*m);
+      tries++;
+    }while(tries<40 && (
+      Math.hypot(x+w/2-yx,y+h/2-yy)<150 ||
+      Math.hypot(x-cur.left,y-cur.top)<140));
+    no.classList.add('free');
+    no.style.left=x+'px';no.style.top=y+'px';
+    dodges++;
+    hint.textContent=lines[Math.min(dodges-1,lines.length-1)];
+    yes.style.transform='scale('+Math.min(1+dodges*.07,1.5)+')';
+  }
+  // first move: lift the button out of the row without a visual jump
+  function firstDodge(e){
+    if(!no.classList.contains('free')){
+      var r=no.getBoundingClientRect();
+      no.style.left=r.left+'px';no.style.top=r.top+'px';
+      no.classList.add('free');
+      void no.offsetWidth;
+    }
+    dodge(e);
+  }
+  ['pointerenter','pointerdown','touchstart','mousedown','click','focus'].forEach(function(ev){
+    no.addEventListener(ev,firstDodge,{passive:false});
+  });
+  document.addEventListener('pointermove',function(e){
+    if(!$('s2').classList.contains('active'))return;
+    var r=no.getBoundingClientRect();
+    if(Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))<70) firstDodge();
+  });
+  window.addEventListener('resize',function(){
+    if(no.classList.contains('free')) dodge();
+  });
+
+  yes.addEventListener('click',function(){
+    no.style.display='none';
+    show('s3');
+  });
+
+  // plan form
+  var d=$('date');
+  d.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click',function(){$('place').value=c.textContent;$('place').focus()});
+  });
+  var summary='';
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var date=new Date(d.value+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    var parts=$('time').value.split(':'),hr=+parts[0],
+        time=((hr%12)||12)+':'+parts[1]+' '+(hr>=12?'PM':'AM');
+    var place=$('place').value.trim();
+    $('o-date').textContent=date;$('o-time').textContent=time;$('o-place').textContent=place;
+    summary='Our date: '+date+', '+time+', '+place;
+    show('s4');
+  });
+  $('copy').addEventListener('click',function(){
+    var done=function(){$('copied').textContent='Copied. Send it to me?'};
+    if(navigator.clipboard){navigator.clipboard.writeText(summary).then(done,done)}else{done()}
+  });
+})();
+</script>
+</body>
+</html>
